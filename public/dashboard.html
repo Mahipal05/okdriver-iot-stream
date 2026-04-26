@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>okDriver Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Viewer Dashboard</p>
+          <h1>Live stream and latency analytics</h1>
+          <p class="page-copy">
+            The dashboard receives the broadcast over WebRTC and updates one-way latency, RTT,
+            and stream state as the session changes.
+          </p>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/broadcast">Broadcaster</a>
+          <a href="/analytics-settings">Settings</a>
+        </nav>
+      </header>
+
+      <main class="two-column">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Remote Video</h2>
+            <span class="pill offline" id="viewerState">Waiting for broadcaster</span>
+          </div>
+          <div class="video-frame">
+            <video id="remoteVideo" autoplay playsinline controls></video>
+            <div class="overlay-badge hidden" id="qualityOverlay">No data yet</div>
+          </div>
+          <div class="button-row">
+            <button class="button primary" id="requestStream" type="button">Request Stream</button>
+            <button class="button secondary" id="resetStats" type="button">Reset Stats</button>
+          </div>
+          <p class="panel-note">
+            The server only relays signaling. Media is sent directly over WebRTC.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Analytics</h2>
+            <span class="pill online" id="socketViewerState">Socket connected</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Current One-Way</span>
+              <strong class="stat-value" id="latencyCurrent">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Average One-Way</span>
+              <strong class="stat-value" id="latencyAverage">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Min / Max One-Way</span>
+              <strong class="stat-value" id="latencyRange">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Current RTT</span>
+              <strong class="stat-value" id="rttCurrent">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Average RTT</span>
+              <strong class="stat-value" id="rttAverage">--</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Samples</span>
+              <strong class="stat-value" id="sampleCount">0</strong>
+            </div>
+          </div>
+
+          <h3>Connection Events</h3>
+          <div class="event-log" id="dashboardLog" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dashboard.js"></script>
+  </body>
+</html>

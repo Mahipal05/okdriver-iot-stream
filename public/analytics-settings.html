@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>okDriver Analytics Settings</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Analytics Settings</p>
+          <h1>Configure latency thresholds</h1>
+          <p class="page-copy">
+            Tune the quality bands and metrics ping interval stored in your browser so the
+            dashboard overlay matches the scenario you want to demo.
+          </p>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/broadcast">Broadcaster</a>
+          <a href="/dashboard">Dashboard</a>
+        </nav>
+      </header>
+
+      <main class="two-column">
+        <section class="panel">
+          <h2>Thresholds</h2>
+          <form class="settings-form" id="settingsForm">
+            <label class="field">
+              <span>Excellent max latency (ms)</span>
+              <input id="excellentMax" name="excellentMax" type="number" min="1" step="1" required />
+            </label>
+
+            <label class="field">
+              <span>Good max latency (ms)</span>
+              <input id="goodMax" name="goodMax" type="number" min="1" step="1" required />
+            </label>
+
+            <label class="field">
+              <span>Moderate max latency (ms)</span>
+              <input id="moderateMax" name="moderateMax" type="number" min="1" step="1" required />
+            </label>
+
+            <label class="field">
+              <span>Metrics ping interval (ms)</span>
+              <input id="pingInterval" name="pingInterval" type="number" min="100" step="50" required />
+            </label>
+
+            <label class="checkbox-row">
+              <input id="showOverlay" name="showOverlay" type="checkbox" />
+              <span>Show quality overlay on dashboard video</span>
+            </label>
+
+            <div class="button-row">
+              <button class="button primary" type="submit">Save Settings</button>
+              <button class="button secondary" id="resetDefaults" type="button">Reset Defaults</button>
+            </div>
+            <p class="form-message" id="settingsMessage" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Current Preview</h2>
+          <div class="preview-card" id="thresholdPreview"></div>
+          <p class="panel-note">
+            Restart the broadcaster after changing the ping interval so new sessions use the
+            updated value.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/analytics-settings.js"></script>
+  </body>
+</html>

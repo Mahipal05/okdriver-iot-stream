@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>okDriver AI Stream</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <p class="eyebrow">WebRTC Streaming Demo</p>
+        <h1>Low-latency driver video with live analytics.</h1>
+        <p class="page-copy">
+          A mobile broadcaster shares camera and microphone directly over WebRTC while the
+          dashboard tracks one-way latency, RTT, and viewer connection state in real time.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="/broadcast">Open Broadcaster</a>
+          <a class="button secondary" href="/dashboard">Open Dashboard</a>
+        </div>
+      </header>
+
+      <main class="card-grid">
+        <a class="panel link-card" href="/broadcast">
+          <h2>Mobile Broadcaster</h2>
+          <p>Capture camera and microphone, publish an offer, and send metrics pings.</p>
+        </a>
+        <a class="panel link-card" href="/dashboard">
+          <h2>Viewer Dashboard</h2>
+          <p>Play the remote stream and show current, average, and min/max latency stats.</p>
+        </a>
+        <a class="panel link-card" href="/analytics-settings">
+          <h2>Analytics Settings</h2>
+          <p>Adjust latency quality thresholds and the ping interval stored in localStorage.</p>
+        </a>
+        <a class="panel link-card" href="/architecture">
+          <h2>Architecture</h2>
+          <p>Review the signaling flow and the peer-to-peer media path.</p>
+        </a>
+      </main>
+    </div>
+  </body>
+</html>

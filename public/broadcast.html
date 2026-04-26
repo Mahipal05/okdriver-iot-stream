@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>okDriver Broadcaster</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Mobile Broadcaster</p>
+          <h1>Broadcast your phone camera</h1>
+          <p class="page-copy">
+            Start the camera on this page, then open the dashboard in another tab or device to
+            receive the WebRTC stream and live metrics.
+          </p>
+        </div>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/analytics-settings">Settings</a>
+        </nav>
+      </header>
+
+      <main class="two-column">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Camera Preview</h2>
+            <span class="pill offline" id="broadcasterState">Offline</span>
+          </div>
+          <div class="video-frame">
+            <video id="localVideo" autoplay playsinline muted></video>
+          </div>
+          <div class="button-row">
+            <button class="button primary" id="startBroadcast" type="button">Start Broadcast</button>
+            <button class="button secondary" id="stopBroadcast" type="button" disabled>
+              Stop Broadcast
+            </button>
+          </div>
+          <p class="panel-note">
+            Use HTTPS or localhost for camera access. Rear camera is requested when available.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Session Details</h2>
+            <span class="pill neutral" id="watcherCount">0 viewers</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Socket</span>
+              <strong class="stat-value" id="socketState">Connecting</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Camera</span>
+              <strong class="stat-value" id="cameraState">Idle</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Peer Connections</span>
+              <strong class="stat-value" id="peerCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Ping Interval</span>
+              <strong class="stat-value" id="pingIntervalLabel">500 ms</strong>
+            </div>
+          </div>
+
+          <h3>Activity</h3>
+          <div class="event-log" id="broadcastLog" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/broadcast.js"></script>
+  </body>
+</html>
