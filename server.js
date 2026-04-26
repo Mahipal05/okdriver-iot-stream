@@ -19,6 +19,30 @@ const docsDir = path.join(__dirname, "docs");
 
 let broadcasterId = null;
 
+function handleServerError(error) {
+  if (!error) {
+    process.exit(1);
+    return;
+  }
+
+  if (error.code === "EADDRINUSE") {
+    console.error(
+      `Port ${PORT} on ${HOST} is already in use. Stop the existing server or run with PORT=<another-port>.`
+    );
+    process.exit(1);
+    return;
+  }
+
+  if (error.code === "EACCES") {
+    console.error(`Permission denied while trying to bind ${HOST}:${PORT}.`);
+    process.exit(1);
+    return;
+  }
+
+  console.error(error);
+  process.exit(1);
+}
+
 function setNoCacheHeaders(res) {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.setHeader("Pragma", "no-cache");
@@ -163,6 +187,8 @@ io.on("connection", (socket) => {
     }
   });
 });
+
+server.on("error", handleServerError);
 
 server.listen(PORT, HOST, () => {
   console.log(`okDriver stream server listening on http://${HOST}:${PORT}`);
